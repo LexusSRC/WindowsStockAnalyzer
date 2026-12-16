@@ -1,6 +1,6 @@
-# Stock Data Viewer - Project 2
+# Stock Data Viewer - Project 3 (Fibonacci rubber-band tool)
 
-This extends LexusSRC/WindowsStockAnalyzer Project 1 using its namespace, .NET 10 target, simple Windows Forms controls, naming and comment conventions. AI disclosure: Claude (Anthropic) and OpenAI Codex were used in creating this project.
+Click and drag from a green peak dot or a red valley dot to draw a rubber-band rectangle with Fibonacci lines (dashed while dragging, solid on mouse up). This builds on Project 2, which extends LexusSRC/WindowsStockAnalyzer Project 1 using its namespace, .NET 10 target, simple Windows Forms controls, naming and comment conventions. AI disclosure: Claude (Anthropic) and OpenAI Codex were used in creating this project.
 
 ## Run
 
@@ -23,7 +23,7 @@ A candle is a peak when its High is strictly higher than the Highs of the candle
 
 - aCandlestick stores OHLC, date and volume; aSmartCandlestick derives from it and adds int index and bool isPeak/isValley.
 - CandlestickUtilities handles file reading, inclusive date filtering, smart conversion and peak/valley checks. The specification spells this name two ways; this uses CandlestickUtilities from the numbered requirements.
-- Form1 selects files and initial dates. FormStockChart accepts the filename and dates in its constructor, then displays candlesticks and volume with actual P/V CalloutAnnotation objects.
+- Form1 selects files and initial dates. FormStockChart accepts the filename and dates in its constructor, then displays candlesticks and volume with green peak dots and red valley dots (drawn in the chart's Paint event). Rubber-banding from a peak or valley draws a dashed (while dragging) then solid rectangle with Fibonacci lines at 23.6%, 38.2%, 50%, 61.8% and 78.6% and orange touch dots; the touch count appears in the window caption.
 - CSV headers are mapped by name, including when an extra Adj Close column is present. Quoted comma-containing values are supported. Invalid rows and impossible OHLC ordering are skipped; missing required headers produce a useful message.
 - CSV values used in application checks are test inputs; no claim is made that local sample prices are authentic market observations.
 

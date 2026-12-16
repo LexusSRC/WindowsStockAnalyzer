@@ -1,6 +1,6 @@
 namespace StockDataViewer;
 
-/// One date's prices and trading volume read from a stock CSV.
+/// <summary>one row from the stock csv: the date, open, high, low, close and volume</summary>
 public class aCandlestick
 {
     public DateTime Date { get; set; }
